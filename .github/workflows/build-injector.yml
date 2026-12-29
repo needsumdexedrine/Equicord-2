@@ -1,0 +1,28 @@
+name: Build Windows Injector
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Injector
+        run: cargo build --release --locked -p equicord-inject
+
+      - name: Upload Injector
+        uses: actions/upload-artifact@v4
+        with:
+          name: Equicord-2-Windows-Injector
+          path: target/release/equicord-inject.exe
+          if-no-files-found: error
